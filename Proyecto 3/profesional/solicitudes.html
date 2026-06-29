@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Solicitudes | PawConnect Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-light">
+    <!-- Navbar Profesional -->
+    <nav class="navbar navbar-expand-lg paw-navbar sticky-top bg-white border-bottom border-primary border-3">
+        <div class="container">
+            <a class="navbar-brand paw-navbar-brand" href="dashboard.html"><i class="bi bi-hearts text-primary"></i> PawConnect <span class="badge bg-dark rounded-pill ms-2 fs-6">Pro</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navProf">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navProf">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold" href="solicitudes.html">Solicitudes <span id="badge-nav" class="badge bg-danger rounded-pill d-none">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="estadisticas.html">Estadísticas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="perfil.html">Mi Perfil</a></li>
+                    <li class="nav-item ms-lg-3"><button id="btnLogout" class="btn btn-paw-outline btn-sm">Salir</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h2 class="title-chewy mb-4">Gestión de Solicitudes</h2>
+
+        <ul class="nav nav-pills mb-4" id="gestorTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active rounded-pill px-4 me-2 position-relative" data-bs-toggle="pill" data-bs-target="#pendientes" type="button">
+                    Nuevas (Pendientes)
+                    <span id="badge-tabs" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#aceptadas" type="button">En Curso (Aceptadas)</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#historial" type="button">Historial</button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- PENDIENTES -->
+            <div class="tab-pane fade show active" id="pendientes">
+                <div class="row g-4" id="listaPendientes">
+                    <!-- Cards inyectadas por JS -->
+                    <div class="col-12 text-center py-5 text-muted" id="emptyPendientes">
+                        <i class="bi bi-inbox display-4 mb-3 d-block"></i>
+                        No tienes solicitudes nuevas.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ACEPTADAS -->
+            <div class="tab-pane fade" id="aceptadas">
+                <div class="row g-4" id="listaAceptadas">
+                    <!-- Cards inyectadas por JS -->
+                    <div class="col-12 text-center py-5 text-muted" id="emptyAceptadas">
+                        <i class="bi bi-calendar-check display-4 mb-3 d-block"></i>
+                        No tienes servicios en curso actualmente.
+                    </div>
+                </div>
+            </div>
+
+            <!-- HISTORIAL -->
+            <div class="tab-pane fade" id="historial">
+                <div class="paw-card p-4">
+                    <p class="text-muted mb-4">Aquí puedes ver todos los servicios que has completado o rechazado.</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Cliente</th>
+                                    <th>Mascota</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaHistorial">
+                                <!-- JS inyectará filas -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="text-center py-4 d-none" id="emptyHistorial">
+                        <p class="text-muted mb-0">Aún no hay registros en tu historial.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Rechazar -->
+    <div class="modal fade" id="rechazarModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title title-chewy">Rechazar Solicitud</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    ¿Estás seguro de que deseas rechazar este servicio? El cliente será notificado.
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger rounded-pill" id="btnConfirmarRechazo">Rechazar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Completar -->
+    <div class="modal fade" id="completarModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title title-chewy text-success">Completar Servicio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    ¿Has finalizado el servicio exitosamente? Al completar, el cliente podrá dejarte una reseña.
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success rounded-pill" id="btnConfirmarCompletar">Sí, servicio finalizado</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/db.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/profesional.js"></script>
+</body>
+</html>

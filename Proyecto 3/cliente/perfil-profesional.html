@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil del Profesional | PawConnect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-light">
+    <!-- Navbar Cliente -->
+    <nav class="navbar navbar-expand-lg paw-navbar sticky-top bg-white">
+        <div class="container">
+            <a class="navbar-brand paw-navbar-brand" href="home.html"><i class="bi bi-hearts text-primary"></i> PawConnect</a>
+            <div class="ms-auto d-flex gap-2">
+                <a href="home.html" class="btn btn-paw-outline btn-sm">Volver</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="row g-4">
+            <!-- Columna Izquierda: Info del Profesional -->
+            <div class="col-md-8">
+                <div class="paw-card p-4 p-md-5 mb-4">
+                    <div class="d-flex flex-column flex-md-row align-items-center gap-4 mb-4">
+                        <img id="profFoto" src="" alt="Foto de perfil" class="rounded-circle shadow-sm" style="width: 120px; height: 120px; object-fit: cover;">
+                        <div class="text-center text-md-start">
+                            <span id="profCategoria" class="paw-badge mb-2 d-inline-block">Categoría</span>
+                            <h2 id="profNombre" class="title-chewy mb-1">Nombre del Profesional</h2>
+                            <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> <span id="profUbicacion">Localidad, Provincia</span></p>
+                            <div class="huellitas-container">
+                                <span id="profHuellitas"></span>
+                                <span class="text-muted ms-2 fs-6">(<span id="profTotalResenas">0</span> reseñas)</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h5 class="subtitle-nunito fw-bold mt-4">Sobre mí</h5>
+                    <p id="profDescripcion" class="text-secondary">Descripción del profesional...</p>
+
+                    <h5 class="subtitle-nunito fw-bold mt-4">Mascotas que atiendo</h5>
+                    <div id="profMascotas" class="d-flex flex-wrap gap-2 mt-2">
+                        <!-- Etiquetas de mascotas inyectadas por JS -->
+                    </div>
+
+                    <h5 class="subtitle-nunito fw-bold mt-4">Disponibilidad</h5>
+                    <p id="profDisponibilidad" class="text-secondary">Días disponibles</p>
+                </div>
+
+                <!-- Reseñas -->
+                <div class="paw-card p-4">
+                    <h4 class="title-chewy mb-4">Comentarios de clientes</h4>
+                    <div id="contenedorResenas">
+                        <!-- JS inyectará las reseñas aquí -->
+                        <p class="text-muted" id="sinResenasMsg">Aún no hay reseñas para este profesional.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Tarifa y Solicitud -->
+            <div class="col-md-4">
+                <div class="paw-card p-4 sticky-top" style="top: 100px;">
+                    <h3 class="title-chewy text-center mb-3">Tarifa</h3>
+                    <div class="text-center mb-4">
+                        <span class="display-6 fw-bold text-dark">$<span id="profPrecio">0</span></span>
+                        <span class="text-muted">/ servicio</span>
+                    </div>
+                    <button id="btnSolicitar" class="btn btn-paw w-100 btn-lg shadow-sm">
+                        Solicitar Servicio
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/db.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/cliente.js"></script>
+</body>
+</html>

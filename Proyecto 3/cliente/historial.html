@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Solicitudes | PawConnect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-light">
+    <!-- Navbar Cliente -->
+    <nav class="navbar navbar-expand-lg paw-navbar sticky-top bg-white">
+        <div class="container">
+            <a class="navbar-brand paw-navbar-brand" href="home.html"><i class="bi bi-hearts text-primary"></i> PawConnect</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCliente">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navCliente">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Buscar Profesionales</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold" href="historial.html">Mis Solicitudes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="perfil.html">Mi Perfil</a></li>
+                    <li class="nav-item ms-lg-3"><button id="btnLogout" class="btn btn-paw-outline btn-sm">Salir</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h2 class="title-chewy mb-4">Mis Solicitudes</h2>
+        
+        <!-- Tabs -->
+        <ul class="nav nav-pills mb-4" id="historialTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active rounded-pill px-4 me-2" data-bs-toggle="pill" data-bs-target="#activas" type="button">En curso</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#pasadas" type="button">Historial completo</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="historialTabsContent">
+            <!-- Activas (Pendientes / Aceptadas) -->
+            <div class="tab-pane fade show active" id="activas">
+                <div class="row g-4" id="contenedorActivas">
+                    <!-- Cards de solicitudes JS -->
+                </div>
+            </div>
+            
+            <!-- Pasadas (Completadas / Rechazadas / Canceladas) -->
+            <div class="tab-pane fade" id="pasadas">
+                <div class="row g-4" id="contenedorPasadas">
+                    <!-- Cards de solicitudes JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Cancelar -->
+    <div class="modal fade" id="cancelarModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title title-chewy">Cancelar Solicitud</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    ¿Estás seguro de que deseas cancelar esta solicitud?
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">No</button>
+                    <button type="button" class="btn btn-danger rounded-pill" id="btnConfirmarCancelar">Sí, cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/db.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/cliente.js"></script>
+</body>
+</html>
