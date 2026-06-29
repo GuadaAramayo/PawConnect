@@ -132,6 +132,31 @@ function initPerfilProfesional() {
     document.getElementById('btnSolicitar').addEventListener('click', () => {
         window.location.href = 'nueva-solicitud.html';
     });
+
+    // Renderizar reseñas/comentarios del profesional
+    const contResenas = document.getElementById('contenedorResenas');
+    if (contResenas) {
+        const resenas = PawDB.obtenerResenas().filter(r => r.profesionalId === profId);
+        if (resenas.length > 0) {
+            contResenas.innerHTML = ''; // Limpiar todo (incluido el mensaje sin reseñas)
+            resenas.reverse().forEach(r => {
+                const div = document.createElement('div');
+                div.className = 'border-bottom py-3';
+                const estrellas = '<span style="color:#f2c76b">' + '★'.repeat(r.estrellas) + '☆'.repeat(5 - r.estrellas) + '</span>';
+                div.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <strong class="text-dark">${r.clienteNombre}</strong>
+                        <span class="text-muted small">${r.fecha}</span>
+                    </div>
+                    <div class="mb-2 small">${estrellas}</div>
+                    <p class="mb-0 text-secondary italic small">"${r.comentario || 'Sin comentarios.'}"</p>
+                `;
+                contResenas.appendChild(div);
+            });
+        } else {
+            contResenas.innerHTML = '<p class="text-muted" id="sinResenasMsg">Aún no hay reseñas para este profesional.</p>';
+        }
+    }
 }
 
 // --- 3. NUEVA SOLICITUD ---
@@ -340,6 +365,21 @@ function initCalificacion() {
             prof.total_resenas = nuevoTotal;
             PawDB.guardarUsuarios(usuarios);
         }
+
+        // 3. Guardar la reseña en localStorage
+        const resenas = PawDB.obtenerResenas();
+        const nuevaResena = {
+            id: 'r' + Date.now().toString(),
+            solicitudId: solicitud.id,
+            clienteId: solicitud.clienteId,
+            clienteNombre: solicitud.clienteNombre,
+            profesionalId: solicitud.profesionalId,
+            estrellas: valorSeleccionado,
+            comentario: document.getElementById('comentarioResena').value.trim(),
+            fecha: new Date().toLocaleDateString('es-AR')
+        };
+        resenas.push(nuevaResena);
+        PawDB.guardarResenas(resenas);
 
         window.location.href = 'historial.html';
     });

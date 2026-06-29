@@ -55,7 +55,7 @@ const usuariosIniciales = [
         telefono: "1122334459",
         mascotas: [{ id: "m5", nombre: "Oreo", edad: 2, tipo: "Conejo" }]
     },
-    
+
     // --- 8 PROFESIONALES ---
     {
         id: "p1",
@@ -233,13 +233,21 @@ function obtenerUsuarioPorId(id) {
     return obtenerUsuarios().find(u => u.id === id);
 }
 
-// Utilidades CRUD Solicitudes
 function obtenerSolicitudes() {
     return JSON.parse(localStorage.getItem(DB_KEYS.SOLICITUDES)) || [];
 }
 
 function guardarSolicitudes(solicitudes) {
     localStorage.setItem(DB_KEYS.SOLICITUDES, JSON.stringify(solicitudes));
+}
+
+// Utilidades CRUD Reseñas
+function obtenerResenas() {
+    return JSON.parse(localStorage.getItem(DB_KEYS.RESENAS)) || [];
+}
+
+function guardarResenas(resenas) {
+    localStorage.setItem(DB_KEYS.RESENAS, JSON.stringify(resenas));
 }
 
 // Utilidades CRUD Sesión (Login/Logout)
@@ -266,8 +274,40 @@ window.PawDB = {
     obtenerUsuarioPorId,
     obtenerSolicitudes,
     guardarSolicitudes,
+    obtenerResenas,
+    guardarResenas,
     iniciarSesion,
     cerrarSesion,
     obtenerSesion,
     DB_KEYS
+};
+
+// -------------------------------------------------------
+// LOCALIADES POR PROVINCIA
+// -------------------------------------------------------
+
+window.PawDB.LOCALIDADES_POR_PROVINCIA = {
+    "Buenos Aires": ["Bahía Blanca", "Belgrano", "Caballito", "Floresta", "La Plata", "Lomas de Zamora", "Mar del Plata", "Morón", "Palermo", "Quilmes", "San Isidro", "San Martín", "Tigre", "Vicente López"],
+    "Catamarca": ["Andalgalá", "Belén", "Capital", "Santa Rosa", "Tinogasta"],
+    "Chaco": ["Barranqueras", "Presidencia Roque Sáenz Peña", "Resistencia", "Villa Ángela"],
+    "Chubut": ["Comodoro Rivadavia", "Esquel", "Puerto Madryn", "Rawson", "Trelew"],
+    "Córdoba": ["Alta Gracia", "Bell Ville", "Capital", "Río Cuarto", "Río Tercero", "Villa Carlos Paz", "Villa María"],
+    "Corrientes": ["Capital", "Curuzú Cuatiá", "Goya", "Mercedes", "Paso de los Libres"],
+    "Entre Ríos": ["Concordia", "Gualeguaychú", "Paraná", "Uruguay", "Victoria"],
+    "Formosa": ["Capital", "Clorinda", "El Colorado", "Pirané"],
+    "Jujuy": ["Humahuaca", "Libertador General San Martín", "Palpalá", "San Salvador de Jujuy"],
+    "La Pampa": ["General Pico", "Santa Rosa", "Toay"],
+    "La Rioja": ["Capital", "Chilecito", "Famatina", "Vinchina"],
+    "Mendoza": ["Capital", "Godoy Cruz", "Guaymallén", "Luján de Cuyo", "Maipú", "San Rafael"],
+    "Misiones": ["Apóstoles", "Eldorado", "Oberá", "Posadas", "Puerto Iguazú"],
+    "Neuquén": ["Capital", "Centenario", "Cutral Có", "San Martín de los Andes", "Zapala"],
+    "Río Negro": ["Bariloche", "Cipolletti", "El Bolsón", "General Roca", "Viedma"],
+    "Salta": ["Capital", "Cafayate", "Orán", "Rosario de la Frontera", "Tartagal"],
+    "San Juan": ["Capital", "Caucete", "Rawson", "Rivadavia", "Santa Lucía"],
+    "San Luis": ["Capital", "Merlo", "San Luis", "Villa Mercedes"],
+    "Santa Cruz": ["Caleta Olivia", "El Calafate", "Puerto Deseado", "Río Gallegos"],
+    "Santa Fe": ["Rafaela", "Reconquista", "Rosario", "Santa Fe", "Venado Tuerto", "Villa Constitución"],
+    "Santiago del Estero": ["Capital", "La Banda", "Termas de Río Hondo"],
+    "Tierra del Fuego": ["Río Grande", "Tolhuin", "Ushuaia"],
+    "Tucumán": ["Banda del Río Salí", "Concepción", "San Miguel de Tucumán", "Tafí Viejo"]
 };

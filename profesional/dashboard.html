@@ -66,8 +66,8 @@
 
         <div class="row g-4">
             <!-- Próximos Servicios Aceptados -->
-            <div class="col-12">
-                <div class="paw-card p-4">
+            <div class="col-md-6">
+                <div class="paw-card p-4 h-100">
                     <h4 class="title-chewy border-bottom pb-3 mb-4">Próximos servicios (Aceptados)</h4>
                     <div id="contenedorProximos">
                         <!-- JS inyectará lista resumida aquí -->
@@ -75,6 +75,17 @@
                     </div>
                     <div class="text-end mt-3">
                         <a href="solicitudes.html" class="btn btn-sm btn-outline-primary rounded-pill">Ver todas las gestiones</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Últimas Reseñas Recibidas -->
+            <div class="col-md-6">
+                <div class="paw-card p-4 h-100">
+                    <h4 class="title-chewy border-bottom pb-3 mb-4">Últimas reseñas recibidas</h4>
+                    <div id="contenedorResenasDash" style="max-height: 300px; overflow-y: auto;">
+                        <!-- JS inyectará las reseñas aquí -->
+                        <p class="text-center text-muted py-3">Aún no has recibido reseñas.</p>
                     </div>
                 </div>
             </div>
